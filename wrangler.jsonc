@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "button-spike",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-07-01",
+  "workers_dev": true,
+  "vars": {
+    "SPIKE_ENTERED_VAR": "",
+    "SPIKE_BLANK_VAR": ""
+  },
+  // No ids on purpose: the button has to provision these.
+  "d1_databases": [
+    { "binding": "DB", "database_name": "button-spike-db", "migrations_dir": "migrations" },
+    { "binding": "CONTROL_DB", "database_name": "button-spike-control-db", "migrations_dir": "control-migrations" }
+  ],
+  "r2_buckets": [{ "binding": "BODIES", "bucket_name": "button-spike-bodies" }],
+  "workflows": [{ "binding": "SPIKE_FLOW", "name": "button-spike-flow", "class_name": "SpikeFlow" }]
+}

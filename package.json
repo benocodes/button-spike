@@ -1,0 +1,24 @@
+{
+  "name": "button-spike",
+  "private": true,
+  "type": "module",
+  "description": "Throwaway test of the Deploy to Cloudflare button. Delete after use.",
+  "scripts": {
+    "deploy": "node install.mjs",
+    "check": "node --check install.mjs && node --check src/worker.js && wrangler deploy --dry-run"
+  },
+  "devDependencies": {
+    "wrangler": "4.168.0"
+  },
+  "cloudflare": {
+    "bindings": {
+      "DB": { "description": "Throwaway test database." },
+      "CONTROL_DB": { "description": "Second throwaway test database." },
+      "BODIES": { "description": "Throwaway test bucket." },
+      "SPIKE_ENTERED_VAR": { "description": "Optional. For the test, type `entered-var-dummy`." },
+      "SPIKE_BLANK_VAR": { "description": "Optional. For the test, **leave blank**." },
+      "SPIKE_ENTERED_SECRET": { "description": "Optional. For the test, type `entered-secret-dummy`. Never a real secret." },
+      "SPIKE_BLANK_SECRET": { "description": "Optional. For the test, **leave blank**." }
+    }
+  }
+}
